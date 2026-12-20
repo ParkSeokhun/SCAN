@@ -3,3 +3,4 @@ __pycache__/
 *.egg-info/
 .ipynb_checkpoints/
 *.pt
+examples/quickstart_main_effects.png
