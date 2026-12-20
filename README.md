@@ -24,20 +24,20 @@ $$f(\mathbf{x}) = \beta_0 + \sum_j f_j(x_j) + \sum_{j \lt k} f_{jk}(x_j, x_k) + 
 without enumerating the exponentially many candidate interactions. Each module learns **which variables it uses**,
 so high-order interactions are found automatically and the model scales to thousands of inputs.
 
-- 🧩 **Interpretable**: after training, the purified components $f_S$ are computed exactly from the modules and can be plotted.
+- 🧩 **Interpretable**: after training, the purified components $`f_S`$ are computed exactly from the modules and can be plotted.
 - 🔍 **Selects components of any order**: main effects, pairwise and higher-order interactions, chosen by the data.
-- ⚡ **Scalable**: memory-efficient fused forward/backward; works when $p$ is in the thousands.
+- ⚡ **Scalable**: memory-efficient fused forward/backward; works when $`p`$ is in the thousands.
 - 🌡️ **Dual temperature annealing**: one temperature controls the order of each module, another the number of variables the whole model uses.
 - 🤝 **Seed ensembles are again SCANs** (`SCAN.merge`), so ensembles stay interpretable.
 
 ## How it works
 
-SCAN is a sum of $T$ modules,
+SCAN is a sum of $`T`$ modules,
 
 $$f_{\text{SCAN}}(\mathbf{x}) = \sum_{t=1}^{T} w_t\, h_t\Big(\sum_j \alpha_{j,t}\, \mathcal{B}_{j,t}(x_j)\Big), \qquad \alpha_{\cdot,t} = \text{softmax}(\Theta_t / \mathbb{T}),$$
 
-where $\mathcal{B}_{j,t}$ is a smooth depth-1 tree on one variable and $h_t$ a sigmoid. The softmax weights
-$\alpha_{\cdot,t}$ pick the variables of module $t$. As the temperature $\mathbb{T}$ is annealed, they become sparse and
+where $`\mathcal{B}_{j,t}`$ is a smooth depth-1 tree on one variable and $`h_t`$ a sigmoid. The softmax weights
+$`\alpha_{\cdot,t}`$ pick the variables of module $`t`$. As the temperature $`\mathbb{T}`$ is annealed, they become sparse and
 each module ends up as a function of a few variables, i.e. one functional ANOVA component.
 
 <p align="center">
@@ -61,7 +61,7 @@ Requirements: Python ≥ 3.9, PyTorch ≥ 1.13, NumPy, scikit-learn (and matplot
 
 ## Quick start
 
-Run the bundled example on the CPU (about 1 minute). It fits the paper's synthetic function $f^{(2)}$ with 50 inputs,
+Run the bundled example on the CPU (about 1 minute). It fits the paper's synthetic function $`f^{(2)}`$ with 50 inputs,
 40 of which are pure noise:
 
 ```bash
@@ -110,7 +110,7 @@ ensemble = SCAN.merge([model_seed0, model_seed1, model_seed2])
 ## Results
 
 **Synthetic function with 50 inputs** ([`examples/synthetic_example.ipynb`](examples/synthetic_example.ipynb)).
-The true function has components of order 1 to 4 (e.g. $x_1x_2$, $2^{x_3+x_5+x_6}$, $2^{x_3+x_4+x_5+x_7}$).
+The true function has components of order 1 to 4 (e.g. $`x_1x_2`$, $`2^{x_3+x_5+x_6}`$, $`2^{x_3+x_4+x_5+x_7}`$).
 SCAN ranks the true components first: component-selection AUROC **0.985 / 1.000 / 1.000** for orders 1 / 2 / 3.
 A 5-seed ensemble reaches test RMSE 0.935 (the noise level is 0.897).
 
